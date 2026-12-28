@@ -16,8 +16,14 @@
 #
 # Docker CLI completion
 #
-# Register Docker completions before Prezto initializes compinit.
+# Register Homebrew and Docker completions before Prezto initializes compinit.
 #
+for brew_prefix in /opt/homebrew /usr/local; do
+  if [[ -d "$brew_prefix/share/zsh/site-functions" ]]; then
+    fpath=("$brew_prefix/share/zsh/site-functions" $fpath)
+  fi
+done
+
 if [[ -d "$HOME/.docker/completions" ]]; then
   fpath=("$HOME/.docker/completions" $fpath)
 fi
@@ -110,5 +116,16 @@ if [[ -n ${CLAUDECODE:-} \
 
   # Disable interactive spelling correction.
   unsetopt CORRECT CORRECT_ALL
+
+  # Agents write GNU sed syntax (`sed -i 's/a/b/' file`), which macOS sed rejects
+  # or misreads. Put Homebrew's GNU sed first, when it is installed.
+  # This reaches Codex; Claude Code sets its own PATH after reading this file.
+  for gnu_sed_bin in {/opt/homebrew,/usr/local}/opt/gnu-sed/libexec/gnubin; do
+    if [[ -d "$gnu_sed_bin" ]]; then
+      path=("$gnu_sed_bin" "${path[@]}")
+      break
+    fi
+  done
+  unset gnu_sed_bin
 
 fi

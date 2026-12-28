@@ -32,4 +32,6 @@ chezmoi diff
 chezmoi apply
 ```
 
-Chezmoi does not make automatic backups of existing files. Review the diff and back up any files you may want to keep before applying. The setup installs Prezto if it is missing; install bat, Ghostty, Starship, and optional shell tools separately. The bat config selects Catppuccin Mocha. These configs currently assume macOS.
+Chezmoi does not make automatic backups of existing files. Review the diff and back up any files you may want to keep before applying. The setup installs Prezto if it is missing; install bat, Ghostty, Starship, GNU sed (`brew install gnu-sed`, used only in AI agent shells), and optional shell tools separately. The bat config selects Catppuccin Mocha. These configs currently assume macOS.
+
+Machine-specific shell settings belong in `~/.zshrc.local`, which the shared zsh config sources when present. For example, keep Jira authentication and work-only aliases in that file on the work Mac. It is intentionally not managed by this repo, so those settings do not appear on personal Macs. Headroom should install and manage its own shell integration locally rather than having generated integration code in the shared templates.
